@@ -1,0 +1,339 @@
+<title>Little Learners</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+    /* Layout: home = four big tiles; play = one big picture, big arrows, nothing else to read. Single bright theme by choice. */
+    :root {
+        --bg: #e9f6ff;
+        --ink: #17324d;
+        --card: #fff;
+        --red: #ff6b6b;
+        --yellow: #ffd23f;
+        --green: #4cc77a;
+        --blue: #4a9df8;
+        --font: "Fredoka", "Comic Sans MS", system-ui, sans-serif
+    }
+
+    html,
+    body {
+        height: 100%
+    }
+
+    body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font);
+        display: flex;
+        justify-content: center;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: manipulation
+    }
+
+    main {
+        width: 100%;
+        max-width: 720px;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding-block: 12px;
+        padding-left: max(16px, env(safe-area-inset-left, 0px));
+        padding-right: max(16px, env(safe-area-inset-right, 0px));
+        min-height: 100%
+    }
+
+    h1 {
+        margin: 4px 0;
+        text-align: center;
+        font-size: 2.2rem
+    }
+
+    button {
+        font-family: inherit;
+        color: var(--ink);
+        border: 0;
+        cursor: pointer;
+        border-radius: 28px;
+        box-shadow: 0 6px 0 #17324d33
+    }
+
+    button:active {
+        transform: translateY(4px);
+        box-shadow: 0 2px 0 #17324d33
+    }
+
+    button:focus-visible {
+        outline: 5px solid var(--ink);
+        outline-offset: 3px
+    }
+
+    #home,
+    #play,
+    #rest {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-height: 0
+    }
+
+    .tiles {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px
+    }
+
+    .tiles button {
+        font-size: 1.5rem;
+        font-weight: 600;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 150px
+    }
+
+    .tiles span {
+        font-size: 3.4rem;
+        line-height: 1
+    }
+
+    .bar {
+        display: flex;
+        gap: 10px
+    }
+
+    .bar button {
+        background: var(--card);
+        font-size: 1.1rem;
+        font-weight: 600;
+        padding: 12px 6px;
+        flex: 1
+    }
+
+    .bar button[aria-pressed=true] {
+        background: var(--yellow)
+    }
+
+    #stage {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-height: 300px
+    }
+
+    .card {
+        flex: 1;
+        background: var(--card);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 16px;
+        min-width: 0
+    }
+
+    .big {
+        font-size: clamp(5rem, 26vw, 10rem);
+        font-weight: 700;
+        line-height: 1
+    }
+
+    .pic {
+        font-size: clamp(4rem, 22vw, 8rem);
+        line-height: 1.1;
+        text-align: center
+    }
+
+    .many {
+        font-size: clamp(2rem, 9vw, 3.4rem);
+        max-width: 6.5em;
+        text-align: center;
+        line-height: 1.25
+    }
+
+    .word {
+        font-size: 2rem;
+        font-weight: 600;
+        text-align: center
+    }
+
+    .card svg {
+        width: min(60%, 220px);
+        height: auto
+    }
+
+    .arrows {
+        display: flex;
+        gap: 16px
+    }
+
+    .arrows button {
+        flex: 1;
+        font-size: 3rem;
+        padding: 8px;
+        background: var(--yellow)
+    }
+
+    .choices {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px
+    }
+
+    .choices .card {
+        border-radius: 28px
+    }
+
+    .choices svg {
+        width: 85%
+    }
+
+    .bar button {
+        white-space: nowrap
+    }
+
+    .choices .big {
+        font-size: clamp(4rem, 20vw, 8rem)
+    }
+
+    .pop {
+        animation: pop .5s
+    }
+
+    @keyframes pop {
+        40% {
+            transform: scale(1.08)
+        }
+    }
+
+    .wiggle {
+        animation: wig .4s
+    }
+
+    @keyframes wig {
+        25% {
+            transform: rotate(-4deg)
+        }
+
+        75% {
+            transform: rotate(4deg)
+        }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+        .pop,
+        .wiggle {
+            animation: none
+        }
+    }
+
+    #rest {
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-size: 1.4rem
+    }
+
+    #note {
+        text-align: center;
+        font-size: .95rem;
+        margin: 0
+    }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
+<main>
+    <section id="home">
+        <h1>Little Learners</h1>
+        <div class="tiles">
+            <button data-m="letters" style="background:var(--red)"><span>🔤</span>Letters</button>
+            <button data-m="numbers" style="background:var(--yellow)"><span>🔢</span>Numbers</button>
+            <button data-m="animals" style="background:var(--green)"><span>🐮</span>Animals</button>
+            <button data-m="shapes" style="background:var(--blue)"><span>🔺</span>Colors &amp; Shapes</button>
+        </div>
+        <p id="note">For grown-ups: sit together, turn the sound on, and keep it short.</p>
+    </section>
+    <section id="play" hidden>
+        <div class="bar">
+            <button id="back">🏠 Home</button>
+            <button id="look" aria-pressed="true">👀 Look</button>
+            <button id="find" aria-pressed="false">🔍 Find it</button>
+        </div>
+        <div id="stage"></div>
+    </section>
+    <section id="rest" hidden>
+        <div class="pic">🌳</div>
+        <h1>Time for a break!</h1>
+        <p>Let's go and play outside the screen.</p>
+        <div class="bar"><button id="again">Grown-up: hold to continue</button></div>
+    </section>
+</main>
+<script>
+    const $ = id => document.getElementById(id);
+    const xylo = '<svg viewBox="0 0 120 80" aria-hidden="true">' + ['#ff6b6b', '#ff9f43', '#ffd23f', '#4cc77a', '#4a9df8', '#9b6bdf'].map((c, i) => `<rect x="${6 + i * 19}" y="${6 + i * 4}" width="14" height="${68 - i * 8}" rx="5" fill="${c}"/>`).join('') + '</svg>';
+    const L = [['Apple', '🍎'], ['Ball', '⚽'], ['Cat', '🐱'], ['Dog', '🐶'], ['Elephant', '🐘'], ['Fish', '🐟'], ['Grapes', '🍇'], ['House', '🏠'], ['Ice cream', '🍦'], ['Juice', '🧃'], ['Kite', '🪁'], ['Lion', '🦁'], ['Moon', '🌙'], ['Nose', '👃'], ['Orange', '🍊'], ['Pig', '🐷'], ['Queen', '👸'], ['Rainbow', '🌈'], ['Sun', '☀️'], ['Tree', '🌳'], ['Umbrella', '☂️'], ['Violin', '🎻'], ['Watch', '⌚'], ['Xylophone', xylo], ['Yo-yo', '🪀'], ['Zebra', '🦓']];
+    const N = ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+    const things = [['apple', '🍎'], ['ball', '⚽'], ['star', '⭐'], ['fish', '🐟'], ['flower', '🌸']];
+    const A = [['cow', '🐮', 'moo'], ['dog', '🐶', 'woof woof'], ['cat', '🐱', 'meow'], ['duck', '🦆', 'quack quack'], ['sheep', '🐑', 'baa'], ['pig', '🐷', 'oink oink'], ['lion', '🦁', 'roar'], ['frog', '🐸', 'ribbit'], ['horse', '🐴', 'neigh'], ['hen', '🐔', 'cluck cluck']];
+    const shapes = { circle: '<circle cx="50" cy="50" r="44"/>', square: '<rect x="10" y="10" width="80" height="80" rx="4"/>', triangle: '<polygon points="50,8 94,88 6,88"/>', star: '<polygon points="50,5 61,38 96,38 68,59 79,93 50,72 21,93 32,59 4,38 39,38"/>', heart: '<path d="M50 90C-20 45 20-5 50 28C80-5 120 45 50 90Z"/>', rectangle: '<rect x="4" y="25" width="92" height="50" rx="4"/>' };
+    const colors = { red: '#ef4444', blue: '#3b82f6', yellow: '#facc15', green: '#22c55e', orange: '#fb923c', purple: '#a855f7' };
+    const svg = (s, c) => `<svg viewBox="0 0 100 100" fill="${c}" aria-hidden="true">${shapes[s]}</svg>`;
+    const cap = s => s[0].toUpperCase() + s.slice(1);
+    const decks = {
+        letters: L.map(([w, p], i) => { const c = String.fromCharCode(65 + i); return { name: 'the letter ' + c, say: `${c}. ${c} is for ${w}.`, html: `<div class="big">${c}${c.toLowerCase()}</div><div class="pic">${p}</div><div class="word">${w}</div>`, mini: `<div class="big">${c}</div>` } }),
+        numbers: N.map((w, i) => { const [t, p] = things[i % things.length], n = i + 1, pl = n === 1 ? t : (t === 'fish' ? t : t + 's'); return { name: 'number ' + w, say: `${w}. ${w} ${pl}.`, html: `<div class="big">${n}</div><div class="many">${p.repeat(n)}</div><div class="word">${w}</div>`, mini: `<div class="big">${n}</div>` } }),
+        animals: A.map(([w, p, s]) => ({ name: 'the ' + w, say: `${cap(w)}. The ${w} says ${s}!`, html: `<div class="pic">${p}</div><div class="word">${cap(w)}<br>“${s}”</div>`, mini: `<div class="pic">${p}</div>` })),
+        shapes: Object.keys(shapes).map((s, i) => { const c = Object.keys(colors)[i], h = svg(s, colors[c]); return { name: `the ${c} ${s}`, say: `A ${c} ${s}.`, html: `${h}<div class="word">${cap(c)} ${s}</div>`, mini: h } })
+    };
+    let mode, i = 0, quiz = false, target, locked = false, timer, session = 0;
+    const canSpeak = 'speechSynthesis' in window;
+    if (!canSpeak) $('note').textContent = 'This browser has no voice. Please read the words aloud to your child.';
+    function say(t) { if (!canSpeak) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .8; u.pitch = 1.15; speechSynthesis.speak(u) }
+    function show(id) { for (const s of ['home', 'play', 'rest']) $(s).hidden = s !== id }
+    function look() {
+        const d = decks[mode][i];
+        $('stage').innerHTML = `<button class="card" id="c">${d.html}</button><div class="arrows"><button id="prev" aria-label="Previous">⬅️</button><button id="next" aria-label="Next">➡️</button></div>`;
+        $('c').onclick = e => { const b = e.currentTarget; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); say(d.say) };
+        const go = k => { i = (i + k + decks[mode].length) % decks[mode].length; look() };
+        $('prev').onclick = () => go(-1); $('next').onclick = () => go(1);
+        say(d.say);
+    }
+    function ask() {
+        locked = false;
+        const deck = decks[mode], prev = target;
+        do target = deck[Math.random() * deck.length | 0]; while (target === prev);
+        let other; do other = deck[Math.random() * deck.length | 0]; while (other === target);
+        const pair = Math.random() < .5 ? [target, other] : [other, target];
+        const q = `Where is ${target.name}?`;
+        $('stage').innerHTML = `<button class="card" id="q" style="flex:0"><div class="word">🔊 ${q}</div></button><div class="choices"></div>`;
+        $('q').onclick = () => say(q);
+        for (const d of pair) {
+            const b = document.createElement('button'); b.className = 'card'; b.innerHTML = d.mini; b.setAttribute('aria-label', d.name);
+            b.onclick = () => {
+                if (locked) return; b.classList.remove('pop', 'wiggle'); void b.offsetWidth;
+                if (d === target) { locked = true; b.classList.add('pop'); b.style.background = 'var(--green)'; b.insertAdjacentHTML('beforeend', '<div class="word">🎉</div>'); say(`Yay! You found ${target.name}!`); timer = setTimeout(ask, 2800) }
+                else { b.classList.add('wiggle'); say(`That is ${d.name}. ${q}`) }
+            };
+            document.querySelector('.choices').append(b)
+        }
+        say(q);
+    }
+    function render() { clearTimeout(timer); $('look').setAttribute('aria-pressed', !quiz); $('find').setAttribute('aria-pressed', quiz); quiz ? ask() : look() }
+    document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => {
+        mode = b.dataset.m; i = 0; quiz = false; show('play'); render();
+        if (!session) session = setTimeout(() => { clearTimeout(timer); show('rest'); say('Time for a break!') }, 10 * 60 * 1000)
+    });
+    $('back').onclick = () => { clearTimeout(timer); if (canSpeak) speechSynthesis.cancel(); show('home') };
+    $('look').onclick = () => { quiz = false; render() };
+    $('find').onclick = () => { quiz = true; render() };
+    let hold;
+    $('again').onpointerdown = () => hold = setTimeout(() => { session = 0; show('home') }, 2000);
+    $('again').onpointerup = $('again').onpointerleave = $('again').onpointercancel = () => clearTimeout(hold);
+    $('again').oncontextmenu = e => e.preventDefault();
+</script>
